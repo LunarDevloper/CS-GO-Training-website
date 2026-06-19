@@ -1,0 +1,29 @@
+:root {
+
+
+  --header-color-bg: #0f1628;
+  --header-color-text: #fff;
+  --header-color-accent: #ffa703;
+  --header-color-btn-outline-bg: transparent;
+
+  --nav-dot-size: 0.55rem;
+  --nav-dot-gap: 0.45rem;
+  --nav-dot-color: var(--header-color-text);
+  --nav-dot-color-hover: var(--header-color-accent);
+  --nav-dot-opacity: 0.75;
+  --nav-dot-opacity-hover: 1;
+  --nav-dot-scale-rest: 1;
+  --nav-dot-scale-hover: 1.45;
+  --nav-dot-scale-peak: 1.65;
+  --nav-dot-glow-spread: 0.55rem;
+  --nav-dot-glow-color: rgba(28, 3, 255, 0.55);
+
+  --nav-link-hover-duration: 0.45s;
+  --nav-link-hover-ease: cubic-bezier(0.34, 1.35, 0.64, 1);
+  --nav-dot-pulse-duration: 0.75s;
+  --nav-link-underline-height: 0.08vh;
+  --nav-link-hover-lift: -0.12vh;
+
+  --btn-outline-fill-duration: 0.42s;
+  --btn-outline-fill-ease: cubic-bezier(0.34, 1.15, 0.64, 1);
+}

@@ -1,0 +1,189 @@
+:root {
+  --weapon-card-scale: 1;
+  --weapon-card-min-width: 18rem;
+  --weapon-card-model-height: 18rem;
+  --weapon-card-gap: 2rem;
+}
+
+
+.weapons-display {
+  padding: clamp(3rem, 8vw, 6rem) clamp(1.25rem, 4vw, 3rem);
+  perspective: 80rem;
+}
+
+
+.weapons-display-list {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, calc(var(--weapon-card-min-width) * var(--weapon-card-scale))), 1fr)
+  );
+  gap: calc(var(--weapon-card-gap) * var(--weapon-card-scale));
+
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+
+.weapon-container {
+  min-height: 100%;
+}
+
+
+.weapon-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+
+  border: 1px solid rgba(245, 197, 24, 0.18);
+  border-radius: calc(0.65rem * var(--weapon-card-scale));
+  background:
+    linear-gradient(155deg, rgba(47, 14, 136, 0.22) 0%, transparent 42%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, transparent 30%),
+    rgba(15, 22, 40, 0.92);
+
+  box-shadow:
+    0 1.25rem 2.5rem rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+
+.weapon-card:hover,
+.weapon-card:focus-within {
+  border-color: rgba(245, 197, 24, 0.45);
+  box-shadow:
+    0 1.5rem 3rem rgba(0, 0, 0, 0.45),
+    0 0 2rem rgba(245, 197, 24, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+
+.weapon-card-parallax {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --lift: 0rem;
+
+  position: relative;
+  flex-shrink: 0;
+  height: calc(var(--weapon-card-model-height) * var(--weapon-card-scale));
+  overflow: hidden;
+
+  transform-style: preserve-3d;
+  transform:
+    rotateX(var(--tilt-y))
+    rotateY(var(--tilt-x))
+    translateZ(var(--lift));
+  will-change: transform;
+}
+
+
+.weapon-container-model {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  transform: translateZ(2.5rem);
+  pointer-events: none;
+}
+
+
+.weapon-container-model canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+
+.weapon-card-glow {
+  position: absolute;
+  inset: auto 10% 8%;
+  z-index: 1;
+  height: 35%;
+
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(245, 197, 24, 0.35) 0%,
+    rgba(47, 14, 136, 0.2) 45%,
+    transparent 72%
+  );
+  filter: blur(1.25rem);
+  opacity: 0.75;
+
+  transform: translateZ(1rem);
+  transition: opacity 0.3s ease;
+}
+
+
+.weapon-card:hover .weapon-card-glow,
+.weapon-card:focus-within .weapon-card-glow {
+  opacity: 1;
+}
+
+
+.weapon-card-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(0.45rem * var(--weapon-card-scale));
+  padding: calc(1rem * var(--weapon-card-scale)) calc(1.1rem * var(--weapon-card-scale));
+  text-align: center;
+}
+
+
+.weapon-container-name {
+  margin: 0;
+
+  font-family: "CS Regular", "Helvetica Neue", Arial, sans-serif;
+  font-size: calc(clamp(1.1rem, 2.2vw, 1.35rem) * var(--weapon-card-scale));
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.03em;
+  color: #fff;
+}
+
+
+.weapon-container-price {
+  margin: 0;
+}
+
+
+.weapon-price-value {
+  font-size: calc(1.05rem * var(--weapon-card-scale));
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #f5c518;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .weapon-card-parallax {
+    transform: none;
+  }
+
+  .weapon-card,
+  .weapon-card-glow {
+    transition: none;
+  }
+}
+
+
+@media (max-width: 480px) {
+  :root {
+    --weapon-card-min-width: 100%;
+    --weapon-card-model-height: 14rem;
+    --weapon-card-gap: 1.25rem;
+  }
+
+  .weapons-display {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+  }
+}

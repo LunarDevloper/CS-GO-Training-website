@@ -1,0 +1,40 @@
+.hero-works {
+  flex: 0;
+  justify-content: flex-end;
+
+  padding-top: clamp(2.25rem, 6vw, 4.5rem);
+  padding-bottom: clamp(0.9rem, 2.4vw, 1.5rem);
+
+  
+}
+
+
+.hero-works .hero-parallax {
+  gap: 0.5rem;
+}
+
+
+.hero-works .hero-title {
+  max-width: 14ch;
+  margin-bottom: 1.5rem;
+
+  font-size: clamp(2rem, 4vw, 3.75rem);
+}
+
+
+.hero-works .hero-title-span-player {
+  display: inline-block;
+}
+
+
+@media (max-width: 768px) {
+  .hero-works {
+    padding-top: 2.5rem;
+    padding-bottom: 2rem;
+  }
+
+  .hero-works .hero-title {
+    max-width: 12ch;
+    margin-bottom: 1.25rem;
+  }
+}

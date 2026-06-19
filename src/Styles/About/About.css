@@ -1,0 +1,190 @@
+.about {
+  padding: clamp(4rem, 10vw, 7rem) clamp(1.25rem, 4vw, 3rem);
+  animation: enter-animation 0.3s ease;
+}
+
+.about-inner {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.about-header {
+  text-align: center;
+  margin-bottom: clamp(2.5rem, 6vw, 4rem);
+}
+
+.about-eyebrow {
+  display: inline-block;
+  margin: 0 0 0.75rem;
+
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--header-color-accent);
+}
+
+.about-title {
+  margin: 0 0 1rem;
+
+  font-family: "CS Regular", "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  color: #fff;
+}
+
+.about-title span {
+  color: #f5c518;
+}
+
+.about-lead {
+  margin: 0 auto;
+  max-width: 52ch;
+
+  font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+  margin-bottom: clamp(2.5rem, 6vw, 4rem);
+}
+
+.about-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+
+  border: 1px solid rgba(245, 197, 24, 0.15);
+  border-radius: 0.75rem;
+  background:
+
+
+    linear-gradient(155deg, rgba(47, 14, 136, 0.18) 0%, transparent 50%),
+    rgba(15, 22, 40, 0.85);
+
+  transition:
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.about-card:hover {
+  border-color: rgba(245, 197, 24, 0.4);
+  transform: translateY(-0.25rem);
+
+    /*
+    Parametros do box shadow
+
+    Offset X -> mover shadow na horizontal
+    Offset Y -> mover shadow na vertical
+    Blur -> intensidade da sombra 
+    Cor -> Cor da sombra
+
+    link do w3schools: https://www.w3schools.com/css/css3_shadows_box.asp
+    
+    */
+
+    /*
+    (util no futuro) 
+    rgb normla tem 3 canais , vermelho, verde, azul
+
+    rgba tem 4 canais , vermelho, verde, azul, alpha (transparência)
+
+    o alpha na computação gráfica é a transparência
+    */
+  box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.3);
+}
+
+.about-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+
+  border-radius: 0.5rem;
+  background: rgba(245, 197, 24, 0.12);
+  color: #f5c518;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.about-card-title {
+  margin: 0;
+
+  font-size: clamp(1rem, 1.8vw, 1.15rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #fff;
+}
+
+.about-card-text {
+  margin: 0;
+
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(1rem, 2vw, 1.5rem);
+
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.85rem;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.about-stat {
+  text-align: center;
+}
+
+.about-stat-value {
+  display: block;
+  margin-bottom: 0.35rem;
+
+  font-family: "CS Regular", "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1;
+  color: #f5c518;
+}
+
+.about-stat-label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+@media (max-width: 900px) {
+  /*
+   fr = fração
+
+  */
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .about-stats {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}

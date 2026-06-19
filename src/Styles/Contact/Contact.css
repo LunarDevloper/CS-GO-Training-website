@@ -1,0 +1,246 @@
+.contact {
+  padding: clamp(4rem, 10vw, 7rem) clamp(1.25rem, 4vw, 3rem);
+  animation: enter-animation 0.3s ease;
+}
+
+.contact-inner {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.contact-header {
+  text-align: center;
+  margin-bottom: clamp(2.5rem, 6vw, 4rem);
+}
+
+.contact-eyebrow {
+  display: inline-block;
+  margin: 0 0 0.75rem;
+
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--header-color-accent);
+}
+
+.contact-title {
+  margin: 0 0 1rem;
+
+  font-family: "CS Regular", "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  color: #fff;
+}
+
+.contact-title span {
+  color: #bdbdbd;
+  text-decoration: underline;
+}
+
+.contact-lead {
+  margin: 0 auto;
+  max-width: 48ch;
+
+  font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.contact-info-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem 1.35rem;
+
+  border: 1px solid rgba(245, 197, 24, 0.15);
+  border-radius: 0.75rem;
+  background: rgba(15, 22, 40, 0.85);
+
+  transition: border-color 0.3s ease;
+}
+
+.contact-info-card:hover {
+  border-color: rgba(245, 197, 24, 0.35);
+}
+
+.contact-info-icon {
+  /*
+  (util)
+
+  definie quanto um elmento pode ser reduzido para caber em um container
+
+  */
+  flex-shrink: 0;
+
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+
+  border-radius: 0.5rem;
+  background: rgba(47, 14, 136, 0.35);
+  color: #f5c518;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.contact-info-body {
+  min-width: 0;
+}
+
+.contact-info-label {
+  /*
+  pelo oq eu pesquisei algumas tags já vem com o display block por padrão
+  */
+  display: block;
+  margin-bottom: 0.3rem;
+
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.contact-info-value {
+  margin: 0;
+
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #fff;
+  word-break: break-word;
+}
+
+.contact-info-value a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+
+/*
+:focus-visible
+
+bom pra por junto com o hover deixa o site mais acessivel
+tipo ao selecionar ele com o tab do navegador ele se comporta como o hover
+*/
+.contact-info-value a:hover,
+.contact-info-value a:focus-visible {
+  color: var(--header-color-accent);
+}
+
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: clamp(1.5rem, 3vw, 2rem);
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.85rem;
+  background:
+    linear-gradient(160deg, rgba(47, 14, 136, 0.15) 0%, transparent 45%),
+    rgba(15, 22, 40, 0.92);
+}
+
+.contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.contact-label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.contact-input,
+.contact-textarea {
+  width: 100%;
+  padding: 0.85rem 1rem;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.5rem;
+  background: rgba(0, 0, 0, 0.25);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.4;
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/*
+estilizar o placeholder 
+*/
+.contact-input::placeholder,
+.contact-textarea::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.contact-input:focus,
+.contact-textarea:focus {
+  outline: none;
+  border-color: rgba(245, 197, 24, 0.5);
+  box-shadow: 0 0 0 3px rgba(245, 197, 24, 0.12);
+}
+
+.contact-textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.contact-submit {
+  align-self: flex-start;
+  margin-top: 0.25rem;
+  cursor: pointer;
+  border: none;
+  padding: 0.85rem 1.65rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: box-shadow 0.25s ease, transform 0.15s ease;
+}
+
+.contact-submit:hover,
+.contact-submit:focus-visible {
+  transform: scale(1.02);
+  box-shadow: 0 0 1.5rem rgba(245, 197, 24, 0.4);
+}
+
+@media (max-width: 768px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-submit {
+    width: 100%;
+    text-align: center;
+  }
+}

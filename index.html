@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CS:GO</title>
+  <link rel="icon" href="./src/Assets/CS-Logo.png" type="image/png">
+  <link rel="stylesheet" href="./src/Styles/Main.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="scene-background" aria-hidden="true"></div>
+  <div class="scene-overlay" aria-hidden="true"></div>
+  <div class="reveal-shader" aria-hidden="true"></div>
+  <div class="reveal-scope" aria-hidden="true"></div>
+
+
+  <header class="header">
+    <a href="#inicio" class="logo">
+      <img src="./src/Assets/CS-Logo.png" alt="CS:GO" class="logo-img" width="32" height="32">
+      <span class="logo-text"></span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+    </button>
+    
+    <nav class="nav" id="site-nav">
+      <a href="#sobre" class="nav-link">Sobre</a>
+      <a href="#contato" class="nav-link">Contato</a>
+      <a href="#trabalhos" class="btn btn-outline">Nosso trabalho</a>
+    </nav>
+  </header>
+
+  <div class="loading-screen" role="status" aria-live="polite" aria-busy="true">
+    <div class="loading-content">
+      <img src="./src/Assets/CS-Logo.png" alt="" class="loading-logo" width="128" height="128">
+      <p class="loading-label">Carregando mapa</p>
+      <div class="loading-bar">
+        <div class="loading-bar-fill"></div>
+      </div>
+      <span class="loading-percent">0%</span>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-parallax">
+        <h1 class="hero-title">Tenha as melhores <span class="hero-title-span-player">skins</span> de <span class="hero-title-span-cs">CS</span> <span class="hero-title-span-separator">:</span> </span><span class="hero-title-span-go">GO</span></h1>
+        <a href="#trabalhos" class="btn btn-primary btn-slot">
+          <span class="btn-slot-window">
+            <span class="btn-slot-reel" aria-live="polite">
+              <span class="btn-slot-line">Ver nosso trabalho</span>
+              <span class="btn-slot-line btn-slot-line--tick" aria-hidden="true">SPIN · SPIN</span>
+              <span class="btn-slot-line btn-slot-line--tick" aria-hidden="true">7 · 7 · 7</span>
+              <span class="btn-slot-line btn-slot-line--tick" aria-hidden="true">JACKPOT</span>
+              <span class="btn-slot-line btn-slot-line--tick" aria-hidden="true">ACE!!!</span>
+              <span class="btn-slot-line btn-slot-line--win">Explorar o portfólio</span>
+            </span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <div class="intro-warn" role="alertdialog" aria-labelledby="intro-warn-title">
+        <h1 class="intro-warn-text" id="intro-warn-title">Esse site utiliza cookies para melhorar a sua experiência.</h1>
+
+        <div class="warn-buttons-container">
+          <button class="warn-button warn-button-accept" type="button">Aceitar</button>
+          <button class="warn-button warn-button-reject" type="button">Recusar</button>
+        </div>
+
+    </div>
+    <section class="intro">
+      <h2 class="intro-title"><strong>Competitivo, tático e intenso</strong> — o CS que você joga de verdade.</h2>
+      <div class="intro-text">
+        <p class="intro-label">Sua evolução: <strong>em jogo</strong></p>
+        <p class="intro-description">
+          Treine <strong>mira</strong>, estude <strong>mapas</strong> e suba de <strong>patente</strong> com foco no que importa no servidor.
+        </p>
+      </div>
+    </section>
+
+    <section class="hero hero-works" id="trabalhos">
+      <div class="hero-parallax">
+        <h1 class="hero-title">Nossos <span class="hero-title-span-player">trabalhos</span></h1>
+      </div>
+    </section>
+
+    
+    <section class="weapons-display">
+      <ul class="weapons-display-list">
+        <li class="weapon-container" data-model="./src/Assets/Weapons/original_awp__dragon_lore.glb">
+          <article class="weapon-card">
+            <div class="weapon-card-parallax">
+              <div class="weapon-container-model" aria-hidden="true"></div>
+              <div class="weapon-card-glow"></div>
+            </div>
+            <div class="weapon-card-info">
+              <h3 class="weapon-container-name">AWP | Dragon Lore</h3>
+              <div class="weapon-container-price">
+                <span class="weapon-price-value">R$ 12.450</span>
+              </div>
+            </div>
+          </article>
+        </li>
+        
+
+        <li class="weapon-container" data-model="./src/Assets/Weapons/ak47Stylized.glb">
+          <article class="weapon-card">
+            <div class="weapon-card-parallax">
+              <div class="weapon-container-model" aria-hidden="true"></div>
+              <div class="weapon-card-glow"></div>
+            </div>
+            <div class="weapon-card-info">
+              <h3 class="weapon-container-name">AK-47 | Stylized</h3>
+              <div class="weapon-container-price">
+                <span class="weapon-price-value">R$ 4.890</span>
+              </div>
+            </div>
+          </article>
+        </li>
+
+        <li class="weapon-container" data-model="./src/Assets/Weapons/karambit_fade.glb">
+          <article class="weapon-card">
+            <div class="weapon-card-parallax">
+              <div class="weapon-container-model" aria-hidden="true"></div>
+              <div class="weapon-card-glow"></div>
+            </div>
+            <div class="weapon-card-info">
+              <h3 class="weapon-container-name">Karambit | Fade</h3>
+              <div class="weapon-container-price">
+                <span class="weapon-price-value">R$ 8.320</span>
+              </div>
+            </div>
+          </article>
+        </li>
+
+        <li class="weapon-container" data-model="./src/Assets/Weapons/aug.glb">
+          <article class="weapon-card">
+            <div class="weapon-card-parallax">
+              <div class="weapon-container-model" aria-hidden="true"></div>
+              <div class="weapon-card-glow"></div>
+            </div>
+            <div class="weapon-card-info">
+              <h3 class="weapon-container-name">AUG  - Temukau</h3>
+              <div class="weapon-container-price">
+                <span class="weapon-price-value">R$ 1.240</span>
+              </div>
+            </div>
+          </article>
+        </li>
+
+        <li class="weapon-container" data-model="./src/Assets/Weapons/knife_cs_go.glb">
+          <article class="weapon-card">
+            <div class="weapon-card-parallax">
+              <div class="weapon-container-model" aria-hidden="true"></div>
+              <div class="weapon-card-glow"></div>
+            </div>
+            <div class="weapon-card-info">
+              <h3 class="weapon-container-name">Knife | Classic</h3>
+              <div class="weapon-container-price">
+                <span class="weapon-price-value">R$ 2.150</span>
+              </div>
+            </div>
+          </article>
+        </li>
+
+        <li class="weapon-container" data-model="./src/Assets/Weapons/skeleton_knife.glb">
+          <article class="weapon-card">
+            <div class="weapon-card-parallax">
+              <div class="weapon-container-model" aria-hidden="true"></div>
+              <div class="weapon-card-glow"></div>
+            </div>
+            <div class="weapon-card-info">
+              <h3 class="weapon-container-name">Skeleton Knife</h3>
+              <div class="weapon-container-price">
+                <span class="weapon-price-value">R$ 6.780</span>
+              </div>
+            </div>
+          </article>
+        </li>
+
+        
+      </ul>
+    </section>
+
+    <section class="about" id="sobre" aria-labelledby="about-title">
+      <div class="about-inner">
+        <header class="about-header">
+          <p class="about-eyebrow">Quem somos</p>
+          <h2 class="about-title" id="about-title">Sobre <span>nós</span></h2>
+          <p class="about-lead">
+            Somos especialistas em skins de CS:GO — curadoria, negociação e entrega com transparência.
+            Cada peça do nosso portfólio é selecionada com o mesmo rigor de quem joga no servidor.
+          </p>
+        </header>
+
+        <div class="about-grid">
+          <article class="about-card">
+            <div class="about-card-icon" aria-hidden="true">01</div>
+            <h3 class="about-card-title">Curadoria premium</h3>
+            <p class="about-card-text">
+              Selecionamos skins raras e de alto valor com foco em float, padrão e histórico de mercado.
+            </p>
+          </article>
+
+          <article class="about-card">
+            <div class="about-card-icon" aria-hidden="true">02</div>
+            <h3 class="about-card-title">Negociação segura</h3>
+            <p class="about-card-text">
+              Processo claro do orçamento à entrega, com suporte em cada etapa da transação.
+            </p>
+          </article>
+
+          <article class="about-card">
+            <div class="about-card-icon" aria-hidden="true">03</div>
+            <h3 class="about-card-title">Entrega rápida</h3>
+            <p class="about-card-text">
+              Após a confirmação, sua skin chega na Steam com agilidade e acompanhamento em tempo real.
+            </p>
+          </article>
+        </div>
+
+        <div class="about-stats" aria-label="Nossos números">
+          <div class="about-stat">
+            <span class="about-stat-value">500+</span>
+            <span class="about-stat-label">Skins entregues</span>
+          </div>
+          <div class="about-stat">
+            <span class="about-stat-value">98%</span>
+            <span class="about-stat-label">Clientes satisfeitos</span>
+          </div>
+          <div class="about-stat">
+            <span class="about-stat-value">24h</span>
+            <span class="about-stat-label">Tempo médio</span>
+          </div>
+          <div class="about-stat">
+            <span class="about-stat-value">5★</span>
+            <span class="about-stat-label">Avaliação média</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contato" aria-labelledby="contact-title">
+      <div class="contact-inner">
+        <header class="contact-header">
+          <p class="contact-eyebrow">Fale conosco</p>
+          <h2 class="contact-title" id="contact-title">Entre em <span>contato</span></h2>
+          <p class="contact-lead">
+            Tem interesse em alguma skin ou quer um orçamento personalizado? Envie uma mensagem — respondemos em até 24 horas.
+          </p>
+        </header>
+
+        <div class="contact-layout">
+          <div class="contact-info">
+            <div class="contact-info-card">
+              <div class="contact-info-icon" aria-hidden="true">@</div>
+              <div class="contact-info-body">
+                <span class="contact-info-label">E-mail</span>
+                <p class="contact-info-value">
+                  <a href="mailto:contato@csgoskins.com.br">contato@csgoskins.com.br</a>
+                </p>
+              </div>
+            </div>
+
+            <div class="contact-info-card">
+              <div class="contact-info-icon" aria-hidden="true">DC</div>
+              <div class="contact-info-body">
+                <span class="contact-info-label">Discord</span>
+                <p class="contact-info-value">
+                  <a href="https://discord.gg/csgoskins" target="_blank" rel="noopener noreferrer">@csgoskins</a>
+                </p>
+              </div>
+            </div>
+
+            <div class="contact-info-card">
+              <div class="contact-info-icon" aria-hidden="true">ST</div>
+              <div class="contact-info-body">
+                <span class="contact-info-label">Steam</span>
+                <p class="contact-info-value">
+                  <a href="https://steamcommunity.com" target="_blank" rel="noopener noreferrer">CS Skins Store</a>
+                </p>
+              </div>
+            </div>
+
+            <div class="contact-info-card">
+              <div class="contact-info-icon" aria-hidden="true">⏱</div>
+              <div class="contact-info-body">
+                <span class="contact-info-label">Horário</span>
+                <p class="contact-info-value">Seg – Sáb, 10h às 22h (BRT)</p>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form" action="#" method="post">
+            <div class="contact-field">
+              <label class="contact-label" for="contact-name">Nome</label>
+              <input class="contact-input" type="text" id="contact-name" name="name" placeholder="Seu nome" required autocomplete="name">
+            </div>
+
+            <div class="contact-field">
+              <label class="contact-label" for="contact-email">E-mail</label>
+              <input class="contact-input" type="email" id="contact-email" name="email" placeholder="seu@email.com" required autocomplete="email">
+            </div>
+
+            <div class="contact-field">
+              <label class="contact-label" for="contact-message">Mensagem</label>
+              <textarea class="contact-textarea" id="contact-message" name="message" placeholder="Qual skin você procura?" required></textarea>
+            </div>
+
+            <button class="btn btn-primary contact-submit" type="submit">Enviar mensagem</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-glow" aria-hidden="true"></div>
+    <div class="footer-accent-line" aria-hidden="true"></div>
+
+    <div class="footer-wrap">
+      <div class="footer-grid">
+        <div class="footer-col footer-col--brand">
+          <a href="#inicio" class="footer-brand">
+            <img src="./src/Assets/CS-Logo.png" alt="" class="footer-logo" width="48" height="48">
+            <span class="footer-brand-text">CS <span class="footer-brand-accent">Skins</span></span>
+          </a>
+          <p class="footer-tagline">
+            As skins mais raras do mercado, com curadoria de quem vive o jogo. Do Dragon Lore ao Fade — entrega segura e suporte real.
+          </p>
+          <div class="footer-social" aria-label="Redes sociais">
+            <a href="https://discord.gg/csgoskins" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Discord">
+              <img src="./src/Assets/Icons/discord.png" alt="" class="footer-social-icon" width="20" height="20">
+            </a>
+            <a href="https://steamcommunity.com" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Steam">
+              <img src="./src/Assets/Icons/steam.png" alt="" class="footer-social-icon" width="20" height="20">
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Instagram">
+              <img src="./src/Assets/Icons/instagram.png" alt="" class="footer-social-icon" width="20" height="20">
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Navegação</h3>
+          <nav class="footer-nav" aria-label="Links do rodapé">
+            <a href="#inicio">Início</a>
+            <a href="#sobre">Sobre nós</a>
+            <a href="#trabalhos">Portfólio</a>
+            <a href="#contato">Contato</a>
+          </nav>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">Suporte</h3>
+          <ul class="footer-list">
+            <li><a href="mailto:contato@csgoskins.com.br">contato@csgoskins.com.br</a></li>
+            <li><span>Seg – Sáb, 10h às 22h</span></li>
+            <li><a href="#contato">Solicitar orçamento</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-col--cta">
+          <h3 class="footer-heading">Upgrade seu inventário</h3>
+          <p class="footer-cta-text">Explore skins lendárias com entrega rápida e negociação transparente.</p>
+          <a href="#trabalhos" class="btn btn-outline footer-cta-btn">Ver portfólio</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2026 CS Skins. Todos os direitos reservados.</p>
+        <div class="footer-bottom-links">
+          <a href="#sobre">Privacidade</a>
+          <span class="footer-dot" aria-hidden="true"></span>
+          <a href="#contato">Termos</a>
+        </div>
+        <button class="footer-back-top" type="button" aria-label="Voltar ao topo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 4l-8 8h5v8h6v-8h5z"/></svg>
+          <span>Topo</span>
+        </button>
+      </div>
+    </div>
+
+    <p class="footer-watermark" aria-hidden="true">CS:GO</p>
+  </footer>
+
+  <script type="module" src="./src/Js/Main.js"></script>
+</body>
+</html>

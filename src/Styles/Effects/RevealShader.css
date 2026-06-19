@@ -1,0 +1,199 @@
+:root {
+  --shader-reveal-x: 50%;
+  --shader-reveal-y: 50%;
+  --shader-clear-radius: 0rem;
+  --shader-edge-radius: 0rem;
+  --scope-radius: 1rem;
+}
+
+
+/*
+
+basicamente uma tipagem do css , pro navegador entender a varivel
+
+ex : 
+
+@property --raio {
+  syntax: "<length>";
+  initial-value: 0rem;
+  inherits: false;
+}
+
+.box {
+  transition: --raio 1s;
+  --raio: 0rem;
+}
+
+.box.ativa {
+  --raio: 10rem;
+}
+
+sem ele tipo ele nao consegue animar a varivel ent sem ele ele iria tipo noesse codigo ai de exemplo
+
+
+fazer o Raio ir de 0 a 10 sem transição , mas com o @propriety
+
+ele permite com q o navegador entenda a varivel e faça a animação
+*/
+
+@property --shader-reveal-x {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+
+
+@property --shader-reveal-y {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+
+
+@property --shader-clear-radius {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0rem;
+}
+
+
+@property --shader-edge-radius {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0rem;
+}
+
+
+@property --scope-radius {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0rem;
+}
+
+
+.reveal-shader {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  opacity: 1;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.14), transparent 32rem),
+    rgba(81, 73, 59, 0.72);
+  background-size:
+    1.1rem 1.1rem,
+    1.1rem 1.1rem,
+    auto,
+    auto;
+
+  backdrop-filter: grayscale(1) contrast(0.74) brightness(1.16) blur(0.08rem);
+  -webkit-backdrop-filter: grayscale(1) contrast(0.74) brightness(1.16) blur(0.08rem);
+
+
+  /*
+  A máscara define onde a shader aparece ou some:
+  */
+  mask-image: radial-gradient(
+    circle at var(--shader-reveal-x) var(--shader-reveal-y),
+    transparent 0 var(--shader-clear-radius),
+    rgba(0, 0, 0, 0.32) var(--shader-clear-radius) var(--shader-edge-radius),
+    #000 calc(var(--shader-edge-radius) + 0.1rem)
+  );
+  -webkit-mask-image: radial-gradient(
+    circle at var(--shader-reveal-x) var(--shader-reveal-y),
+    transparent 0 var(--shader-clear-radius),
+    rgba(0, 0, 0, 0.32) var(--shader-clear-radius) var(--shader-edge-radius),
+    #000 calc(var(--shader-edge-radius) + 0.1rem)
+  );
+
+  transition:
+    opacity 1s ease,
+    visibility 1s ease,
+    --shader-clear-radius 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    --shader-edge-radius 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+
+.reveal-scope {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition:
+    opacity 0.45s ease,
+    visibility 0.45s ease,
+    --scope-radius 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+
+.reveal-scope::before,
+.reveal-scope::after {
+  content: "";
+  position: absolute;
+  left: var(--shader-reveal-x);
+  top: var(--shader-reveal-y);
+  width: calc(var(--scope-radius) * 2);
+  height: calc(var(--scope-radius) * 2);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+
+.reveal-scope::before {
+  border: 0.22rem solid rgba(8, 12, 18, 0.82);
+  box-shadow:
+    0 0 0 0.08rem rgba(255, 255, 255, 0.26),
+    inset 0 0 2.5rem rgba(255, 255, 255, 0.08),
+    0 0 2.25rem rgba(0, 0, 0, 0.35);
+}
+
+
+.reveal-scope::after {
+  background:
+    linear-gradient(
+      to right,
+      transparent 0 calc(50% - 0.04rem),
+      rgba(8, 12, 18, 0.78) calc(50% - 0.04rem) calc(50% + 0.04rem),
+      transparent calc(50% + 0.04rem) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 0 calc(50% - 0.04rem),
+      rgba(8, 12, 18, 0.78) calc(50% - 0.04rem) calc(50% + 0.04rem),
+      transparent calc(50% + 0.04rem) 100%
+    ),
+    radial-gradient(
+      circle,
+      transparent 0 0.28rem,
+      rgba(8, 12, 18, 0.82) 0.3rem 0.42rem,
+      transparent 0.45rem
+    );
+  opacity: 0.92;
+}
+
+
+body.shader-peek {
+  --shader-clear-radius: clamp(8rem, 16vw, 15rem);
+  --shader-edge-radius: clamp(18rem, 38vw, 36rem);
+  --scope-radius: clamp(8rem, 16vw, 15rem);
+}
+
+
+body.shader-peek .reveal-scope {
+  opacity: 1;
+  visibility: visible;
+}
+
+
+body.shader-revealed .reveal-shader,
+body.shader-revealed .reveal-scope {
+  opacity: 0;
+  visibility: hidden;
+}
